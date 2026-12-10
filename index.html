@@ -38,14 +38,14 @@ header{text-align:center;padding-bottom:8px}
 header h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
 header h1 span{color:var(--gold)}
 header p{margin:0 auto;max-width:560px;color:var(--mute)}
-.tease-wrap{position:relative;height:64px;margin-top:14px}
+.tease-wrap{position:relative;height:80px;margin-top:14px;touch-action:manipulation}
 #tease{position:absolute;left:50%;top:8px;transform:translateX(-50%);min-height:44px;padding:10px 20px;border:2px dashed var(--gold);border-radius:999px;background:transparent;color:var(--gold);font-weight:800;transition:left .25s,top .25s;white-space:nowrap}
 .count{display:inline-flex;gap:10px;align-items:baseline;margin-top:16px;padding:8px 18px;border-radius:999px;background:rgba(0,0,0,.22);border:1px solid rgba(242,193,78,.4)}
 .count b{font-family:Grandstander,cursive;font-size:24px;color:var(--gold)}
 </style>
 <header class="band">
   <h1>Hey <span id="who">Imad</span>, someone's watching&hellip;</h1>
-  <p>Your Secret Santa left you a little door for every day until the gift exchange. One opens each morning. No peeking ahead!</p>
+  <p>Your Secret Santa left you a little door for every day until the gift exchange on 23 December. One opens each morning. No peeking ahead!</p>
   <div class="count" id="count"></div>
   <div class="tease-wrap" id="teaseWrap"><button id="tease" type="button">Reveal my Santa now</button></div>
 </header>
@@ -56,7 +56,8 @@ header p{margin:0 auto;max-width:560px;color:var(--mute)}
 .door::before,.door::after{content:"";position:absolute;background:var(--gold);opacity:.9}
 .door::before{left:50%;top:0;bottom:0;width:12px;transform:translateX(-50%)}
 .door::after{top:50%;left:0;right:0;height:12px;transform:translateY(-50%)}
-.door .num{position:relative;z-index:1;display:grid;place-items:center;width:64px;height:64px;margin:auto;border-radius:50%;background:var(--snow);color:var(--red2);font-size:30px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.door .num{position:relative;z-index:1;display:grid;place-content:center;line-height:1;width:64px;height:64px;margin:auto;border-radius:50%;background:var(--snow);color:var(--red2);font-size:30px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.door .num em{display:block;font:800 12px/1 Nunito,sans-serif;font-style:normal;text-transform:none;margin-bottom:2px;color:#6e1218}
 .door small{position:absolute;z-index:1;left:0;right:0;bottom:10px;font-size:13px;font-weight:700}
 .door:hover:not(.locked){transform:translateY(-4px) rotate(-1deg)}
 .door.locked{filter:saturate(.35) brightness(.75)}
@@ -129,25 +130,13 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding-top:0}
 {
 /* ============ EDIT ME ============ */
 const NAME = "Imad";           // their first name or nickname
-const START = "2026-12-10";       // date door 1 opens (YYYY-MM-DD)
+const START = "2026-12-14";       // date door 1 opens (YYYY-MM-DD)
 const REVEAL = "2026-12-23";      // gift exchange day (the last door)
 const DOORS = [
   // q: [question, [[answer, Santa's reaction], ...]]
-  /* Thu 10 */ {tag:"Hello", title:"Ho ho hello!", body:"Guess what: I'm your Secret Santa.\nAnd yes, I saw you had sushi for lunch. 🍣\nSo now it's time for dessert. 🍰\n\nA new door opens here every day until the exchange on 23 December. Come back tomorrow!",
+  /* Mon 14 */ {tag:"Hello", title:"Ho ho hello!", body:"Guess what: I'm your Secret Santa. 🎅\nA new door opens here every day until the exchange on 23 December.\n\nClue #1: we've been in at least one meeting together this month. That narrows it down… a little.",
     q:["Be honest: how fast did you click this link?",[["Instantly", "Desperate. I love it. 😏"], ["After a few minutes", "Sure. Keep telling yourself that."], ["I was busy", "Busy refreshing this page?"], ["I didn't care", "And yet… here you are. 😂"]]],
     more:[["Do you already have a suspect?", [["Yes", "Wrong. Probably. 😏"], ["Several", "Detective Imad on the case."], ["No idea", "Perfect. Stay confused."], ["I'll find out today", "You won't. 😂"]]], ["Will you check this page every day?", [["Every day", "Obsessed already. Cute."], ["Most days", "Sure. 😏"], ["Only when bored", "So… every day at work."], ["Never again", "See you tomorrow, then. 😂"]]]]},
-  /* Fri 11 */ {tag:"Compliment", title:"Just saying", body:"The office is a nicer place with you in it. Someone has definitely noticed.",
-    q:["Did you smile reading that compliment?",[["Yes 😊", "Knew it. Softie."], ["No", "Your cheeks say otherwise."], ["A little", "A little = a lot. Noted. 📝"], ["I'm too cool", "Cool people don't check advent calendars."]]],
-    more:[["Do you take compliments well?", [["Of course", "Then stop blushing."], ["Not really", "Practice: you're great. There."], ["Only from Santa", "Good taste."], ["I give them, not take them", "Smooth. Too smooth."]]], ["Rate yourself as a colleague, 1 to 10:", [["10", "Humble, as always. 😂"], ["8–9", "Close. Santa says 9.5."], ["5–7", "Modest. Suspicious."], ["Below 5", "Fishing for compliments? Denied."]]]]},
-  /* Sat 12 */ {tag:"Weekend mission", title:"Out of office", body:"No emails today. Not even a quick peek.\nSanta's orders: rest, eat something nice, recharge.",
-    q:["Will you actually stay off your emails today?",[["Of course", "We both know that's a lie."], ["I'll try", "Trying is cute. Failing is likely."], ["Already checked them", "Caught. Santa is disappointed."], ["What's a weekend?", "This is a cry for help. 😂"]]],
-    more:[["What time did you wake up today?", [["Early", "On a Saturday? Weird flex."], ["Around noon", "Respect."], ["Still in bed", "Living the dream."], ["I never sleep", "That explains a lot."]]], ["Will you think about work today?", [["Never", "Liar, part two."], ["Maybe once", "Once an hour, you mean."], ["Already did", "Put the laptop down."], ["Work who?", "Correct answer."]]]]},
-  /* Sun 13 */ {tag:"Song of the day", title:"Press play", body:"Today's soundtrack: your favourite Christmas song.\nBonus points if you sing along.",
-    q:["How bad is your singing, honestly?",[["Amazing 🎤", "Your neighbours disagree."], ["Shower-level", "Keep it in the shower, please."], ["Terrible", "Honesty! Rare. Respect."], ["I don't sing", "Today you do. Santa's orders."]]],
-    more:[["Have you danced to a Christmas song this year?", [["Yes", "Video or it didn't happen."], ["Not yet", "Today's the day."], ["Never will", "We'll see on the 23rd. 😏"], ["Only in my head", "Safest for everyone."]]], ["Who has the worst music taste in the office?", [["Me", "Self-awareness! Rare."], ["My Santa", "Wow. Bold. Noted. 📝"], ["Everyone else", "Of course."], ["I won't snitch", "Loyal. Suspicious, but loyal."]]]]},
-  /* Mon 14 */ {tag:"Clue #1", title:"Who am I?", body:"We've been in at least one meeting together this month.\nThat narrows it down… a little.",
-    q:["Quick guess: is your Santa on your team?",[["Yes", "Wrong. Or right? 😏"], ["No", "Hmm. That's what you think."], ["No idea", "Good. That's the plan."], ["I already know", "You really don't. 😂"]]],
-    more:[["Have you noticed anyone watching you?", [["Yes", "Paranoid already? Good."], ["No", "You should. 👀"], ["Constantly", "Relax, it's just Santa."], ["Now I will", "Mission accomplished."]]], ["Did your Santa talk to you today?", [["Yes", "Maybe. Maybe not. 😏"], ["No", "Are you sure?"], ["Everyone talked to me", "Popular, huh?"], ["Not before coffee", "We know."]]]]},
   /* Tue 15 */ {tag:"Mission", title:"Pass it on", body:"Reply to that one email you've been ignoring.\nYes, that one. Santa knows. 👀",
     q:["How many unread emails do you have right now?",[["Zero", "Liar. 😂"], ["Under 20", "Suspiciously organised."], ["Under 100", "Classic."], ["Don't ask", "Santa saw. Santa cried."]]],
     more:[["Your oldest unread email is from…", [["Today", "Liar."], ["This week", "Acceptable."], ["This month", "Yikes."], ["Last year", "Santa needs to sit down."]]], ["Do you reply-all?", [["Never", "A hero."], ["Sometimes", "Dangerous."], ["Always", "You monster. 😂"], ["What's reply-all?", "Keep it that way."]]]]},
@@ -165,7 +154,7 @@ const DOORS = [
     more:[["Snacks during the movie?", [["Of course", "Share next time."], ["Healthy ones", "Sure. 😏"], ["The whole kitchen", "Respect."], ["No snacks", "Who hurt you?"]]], ["Do you cry at Christmas movies?", [["Never", "Liar."], ["Sometimes", "Softie confirmed."], ["Every single time", "Precious."], ["Only at the end", "Same."]]]]},
   /* Sun 20 */ {tag:"Compliment", title:"Year in review", body:"It's been a big year, and you handled it brilliantly. Be proud of that.",
     q:["What's your biggest achievement of 2026?",[["My work", "Boring answer. True, though."], ["Surviving Mondays", "A true hero."], ["Getting this Santa", "Finally, the right answer. 🎅"], ["Still loading…", "Take your time. It's only December."]]],
-    more:[["Best decision of 2026?", [["Joining this team", "Cute answer. Approved."], ["Something personal", "Mysterious. I like it."], ["Too many to choose", "Confident."], ["Opening this calendar", "Obviously."]]], ["Bad habit you're keeping for 2027?", [["Being late", "Classic."], ["Too much coffee", "Same. Never change."], ["Ignoring emails", "Door 6 knew."], ["I have no bad habits", "Santa's list says otherwise. 📜"]]]]},
+    more:[["Best decision of 2026?", [["Joining this team", "Cute answer. Approved."], ["Something personal", "Mysterious. I like it."], ["Too many to choose", "Confident."], ["Opening this calendar", "Obviously."]]], ["Bad habit you're keeping for 2027?", [["Being late", "Classic."], ["Too much coffee", "Same. Never change."], ["Ignoring emails", "Tuesday's door knew."], ["I have no bad habits", "Santa's list says otherwise. 📜"]]]]},
   /* Mon 21 */ {tag:"Clue #3", title:"Hot, hot, hot", body:"You've walked past my desk more than once today.\n(Don't stare now, it's too obvious.)",
     q:["Have you figured out who I am?",[["Yes!", "Sure you have. 😂"], ["I have a suspect", "Keep your suspect close. 🕵️"], ["Not a clue", "Some detective you are. 🕵️"], ["It's obviously me", "You can't be your own Santa, genius."]]],
     more:[["Is your Santa a morning person?", [["Yes", "Maybe…"], ["No", "Maybe…"], ["Coffee-dependent", "Getting warmer. ☕"], ["No clue", "Not helpful, Imad."]]], ["How sure are you about your guess?", [["100%", "Bold. Possibly foolish."], ["50/50", "Flip a coin."], ["10%", "Honest."], ["0%", "Ah. Inner peace."]]]]},
@@ -183,17 +172,13 @@ const DECK="C5:1.5 Bb4:.5 A4 G4 F4 G4 A4 F4 G4:.5 A4:.5 Bb4:.5 G4:.5 A4:1.5 G4:.
 const SONGS = [
   ["Jingle Bells", JINGLE, 200],
   ["Deck the Halls", DECK, 150],
-  ["Good King Wenceslas", "G4 G4 G4 A4 G4 G4 D4:2 E4 D4 E4 F#4 G4:2 G4:2 G4 G4 G4 A4 G4 G4 D4:2 E4 D4 E4 F#4 G4:2 G4:2 D5 C5 B4 A4 B4 A4 G4:2 E4 D4 E4 F#4 G4:2 G4:2", 150],
-  ["Silent Night", "G4:1.5 A4:.5 G4 E4:3 G4:1.5 A4:.5 G4 E4:3 D5:2 D5 B4:3 C5:2 C5 G4:3 A4:2 A4 C5:1.5 B4:.5 A4 G4:1.5 A4:.5 G4 E4:3 A4:2 A4 C5:1.5 B4:.5 A4 G4:1.5 A4:.5 G4 E4:3 D5:2 D5 F5:1.5 D5:.5 B4 C5:3 E5:3 C5:1.5 G4:.5 E4 G4:1.5 F4:.5 D4 C4:6", 190],
-  ["Hark! The Herald Angels Sing", "D4 G4 G4:1.5 F#4:.5 G4 B4 B4 A4 D5 D5 D5:1.5 C5:.5 B4 A4 B4:2 D4 G4 G4:1.5 F#4:.5 G4 B4 B4 A4 D5 A4 A4:1.5 F#4:.5 F#4 E4 D4:2", 130],
   ["Joy to the World", "C5 B4:.75 A4:.25 G4:1.5 F4:.5 E4 D4 C4:1.5 G4:.5 A4:1.5 A4:.5 B4:1.5 B4:.5 C5:3", 110],
   ["God Rest Ye Merry, Gentlemen", "E4 E4 B4 B4 A4 G4 F#4 E4 D4 E4 F#4 G4 A4 B4:3 R E4 E4 B4 B4 A4 G4 F#4 E4 D4 E4 F#4 G4 A4 B4:3", 150],
-  ["The First Noel", "E4:.5 D4:.5 C4:1.5 D4:.5 E4 F4 G4:2 A4:.5 B4:.5 C5 B4 A4 G4:2 A4:.5 B4:.5 C5 B4 A4 G4 A4 B4 C5 G4 F4 E4:2", 150],
-  ["Jingle Bells", JINGLE, 200],
-  ["O Come, All Ye Faithful", "G4 G4:2 D4 G4 A4:2 D4:2 B4 A4 B4 C5 B4:2 A4 G4:2 R G4 F#4 E4 F#4 G4 A4 B4:2 F#4:1.5 E4:.5 D4:3", 130],
+  ["Good King Wenceslas", "G4 G4 G4 A4 G4 G4 D4:2 E4 D4 E4 F#4 G4:2 G4:2 G4 G4 G4 A4 G4 G4 D4:2 E4 D4 E4 F#4 G4:2 G4:2 D5 C5 B4 A4 B4 A4 G4:2 E4 D4 E4 F#4 G4:2 G4:2", 150],
+  ["Silent Night", "G4:1.5 A4:.5 G4 E4:3 G4:1.5 A4:.5 G4 E4:3 D5:2 D5 B4:3 C5:2 C5 G4:3 A4:2 A4 C5:1.5 B4:.5 A4 G4:1.5 A4:.5 G4 E4:3 A4:2 A4 C5:1.5 B4:.5 A4 G4:1.5 A4:.5 G4 E4:3 D5:2 D5 F5:1.5 D5:.5 B4 C5:3 E5:3 C5:1.5 G4:.5 E4 G4:1.5 F4:.5 D4 C4:6", 190],
   ["Auld Lang Syne", "C4 F4:1.5 E4:.5 F4 A4 G4:1.5 F4:.5 G4 A4 F4:1.5 F4:.5 A4 C5 D5:3 D5 C5:1.5 A4:.5 A4 F4 G4:1.5 F4:.5 G4 A4 F4:1.5 D4:.5 D4 C4 F4:3", 110],
   ["Carol of the Bells", "Bb4 A4:.5 Bb4:.5 G4 Bb4 A4:.5 Bb4:.5 G4 Bb4 A4:.5 Bb4:.5 G4 Bb4 A4:.5 Bb4:.5 G4 D5 C5:.5 D5:.5 Bb4 D5 C5:.5 D5:.5 Bb4 D5 C5:.5 D5:.5 Bb4 D5 C5:.5 D5:.5 Bb4 Eb5 D5:.5 Eb5:.5 C5 Eb5 D5:.5 Eb5:.5 C5 Bb4 A4:.5 Bb4:.5 G4 Bb4 A4:.5 Bb4:.5 G4:3", 170],
-  ["Deck the Halls", DECK, 150],
+  ["O Come, All Ye Faithful", "G4 G4:2 D4 G4 A4:2 D4:2 B4 A4 B4 C5 B4:2 A4 G4:2 R G4 F#4 E4 F#4 G4 A4 B4:2 F#4:1.5 E4:.5 D4:3", 130],
   ["We Wish You a Merry Christmas", "D4 G4 G4:.5 A4:.5 G4:.5 F#4:.5 E4 E4 E4 A4 A4:.5 B4:.5 A4:.5 G4:.5 F#4 D4 D4 B4 B4:.5 C5:.5 B4:.5 A4:.5 G4 E4 D4:.5 D4:.5 E4 A4 F#4 G4:3", 170]
 ];
 /* ================================= */
@@ -205,7 +190,7 @@ const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const today=new Date();today.setHours(0,0,0,0);
 const start=parse(START), reveal=parse(REVEAL);
 const dayMs=864e5;
-const fmt=d=>d.toLocaleDateString(undefined,{month:"short",day:"numeric"});
+const fmt=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 $("who").textContent=NAME;
@@ -230,14 +215,18 @@ function render(){
     if(d.date.getTime()===today.getTime()&&!opened.includes(d.i))cls.push("today");
     if(d.i===doors.length-1)cls.push("final");
     const label=!isOpen(d)?`Opens ${fmt(d.date)}`:opened.includes(d.i)?"Open again":"Open me!";
-    return `<button class="${cls.join(" ")}" data-i="${d.i}" aria-label="Door ${d.i+1}, ${esc(label)}"><span class="num">${d.i+1}</span><small>${esc(label)}</small></button>`;
+    return `<button class="${cls.join(" ")}" data-i="${d.i}" aria-label="${d.date.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}, ${esc(label)}"><span class="num"><em>${d.date.toLocaleDateString("en-GB",{weekday:"short"})}</em>${d.date.getDate()}</span><small>${esc(label)}</small></button>`;
   }).join("");
 }
 
 let tt,peeks=0,tries=0;
 const tb=$("tease"),tw=$("teaseWrap");
-const dodge=()=>{const w=tw.clientWidth-tb.offsetWidth,x=Math.random()*Math.max(w,0)+tb.offsetWidth/2;tb.style.left=x+"px";tb.style.top=(Math.random()*20)+"px"};
-const teaseLines=["Nope. 😂","Not that easy.","Attempt #N. Persistent, aren't you?","Still no.","Have you tried… waiting?","Wow. Attempt #N. Get back to work. 😏","Fine, it's… just kidding."];
+const dodge=(px)=>{const bw=tb.offsetWidth,w=Math.max(tw.clientWidth-bw,0),cur=px??(tb.getBoundingClientRect().left-tw.getBoundingClientRect().left+bw/2);
+  let x,n=0;do{x=Math.random()*w+bw/2;n++}while(Math.abs(x-cur)<Math.min(bw*1.2,w/2)&&n<20);
+  tb.style.left=x+"px";tb.style.top=(Math.random()*30)+"px"};
+let lastTease=0;
+const teaseNow=()=>{const t=Date.now();if(t-lastTease<700)return;lastTease=t;tries++;toast(teaseLines[(tries-1)%teaseLines.length].replace("#N","#"+tries))};
+const teaseLines=["Nope. 😂","Not that easy.","Attempt #N. Persistent, aren't you?","Still no.","Have you tried… waiting?","Wow. Attempt #N. Get back to work. 😏","You'll never catch it. 😏"];
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2400)}
 
 let answers={};
@@ -303,7 +292,7 @@ function jab(d){
 function openDoor(d,btn){
   lastBtn=btn;cur=d;
   $("mJab").textContent=jab(d);
-  $("mTag").textContent=`Door ${d.i+1} · ${d.tag}`;
+  $("mTag").textContent=`${d.date.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})} · ${d.tag}`;
   $("mTitle").textContent=d.title;
   showReact=false;
   if(d.q)showQ(d);else{$("mQ").innerHTML="";$("mBody").textContent=d.body;$("mBody").hidden=false;$("mClose").hidden=false;setSong(d,false)}
@@ -336,8 +325,11 @@ $("grid").addEventListener("click",e=>{
   openDoor(d,btn.dataset.i);
 });
 $("mClose").addEventListener("click",close);
-tb.addEventListener("mouseenter",()=>{if(matchMedia("(hover:hover)").matches)dodge()});
-tb.addEventListener("click",()=>{tries++;toast(teaseLines[(tries-1)%teaseLines.length].replace("N",tries));dodge()});
+// The reveal button can never be pressed: it runs from the mouse and jumps away the instant a finger touches it.
+document.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=tb.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  if(Math.abs(e.clientX-cx)<r.width/2+70&&Math.abs(e.clientY-cy)<r.height/2+50){dodge(e.clientX-tw.getBoundingClientRect().left);teaseNow()}});
+tb.addEventListener("pointerdown",e=>{e.preventDefault();dodge();teaseNow()});
+tb.addEventListener("click",e=>{e.preventDefault();dodge();teaseNow()});
 $("modal").addEventListener("click",e=>{if(e.target.id==="modal")close()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 
